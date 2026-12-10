@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FMM27 Legend Editor — Portfolio &amp; Showcase | Yosep Tegar Ireoko</title>
+  <style>
+    :root {
+      --bg: #0b1116;
+      --surface: #121c24;
+      --surface-alt: #182631;
+      --border: #243646;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --sky: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #132a2e 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 22, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.5px; color: var(--gold); font-size: 1.05rem; }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.8vw, 3.4rem);
+      font-weight: 900; line-height: 1.12; margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 30%, #fde68a 70%, #10b981 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 720px; margin: 0 auto 28px;
+      color: var(--muted); font-size: 1.05rem;
+    }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px;
+      font-weight: 700; font-size: 0.95rem; transition: transform .15s, opacity .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--green), #059669); color: #05130e; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #d97706); color: #1a1000; }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+
+    /* STATS */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px; margin: 44px 0 60px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; text-align: center;
+    }
+    .stat-val { font-size: 1.9rem; font-weight: 900; color: var(--gold); }
+    .stat-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    /* SECTIONS */
+    section { padding: 44px 0; }
+    .sec-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; }
+
+    /* ARCHITECTURE GRID */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px; margin-bottom: 10px;
+      background: rgba(56, 189, 248, 0.14); color: var(--sky);
+    }
+
+    /* BINARY DIAGRAM */
+    .bin-map {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px; margin-top: 20px;
+    }
+    .bin-block {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-left: 4px solid var(--green); border-radius: 10px; padding: 14px;
+    }
+    .bin-block strong { display: block; font-size: 0.9rem; color: var(--gold); }
+    .bin-block small { color: var(--muted); font-size: 0.78rem; }
+
+    /* LEGENDS EXPLORER */
+    .controls {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 18px;
+    }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 11px 16px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.92rem;
+    }
+    .pill {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer;
+      font-weight: 700; font-size: 0.82rem;
+    }
+    .pill.active { background: var(--green); color: #05130e; border-color: var(--green); }
+    .legend-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+    .leg-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .leg-name { font-weight: 700; font-size: 0.95rem; }
+    .leg-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .leg-rating { text-align: right; font-weight: 800; font-size: 0.8rem; color: var(--gold); }
+    .leg-rating span { display: block; color: var(--green); font-size: 0.74rem; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border); margin-top: 56px;
+      padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">FMM27 <span>LEGEND EDITOR</span></div>
+      <div class="nav-links">
+        <a href="#architecture">Arsitektur</a>
+        <a href="#legends">60 Legends</a>
+        <a href="https://github.com/yoseptegar6-debug/fmm27-legend-editor" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">⚽ Android Native Reverse-Engineering Project • v1.0.0</div>
+      <h1>FMM27 Legend Editor</h1>
+      <p>
+        Aplikasi Android native (~33 KB) untuk menyuntikkan <strong>60 Pemain Legend Era Keemasan 2006–2021</strong>
+        dalam kondisi <strong>Prime, Umur Muda (18–21 thn), Free Agent</strong> langsung ke file save
+        <strong>Football Manager 27 Mobile (.fms)</strong> dengan teknik <em>Zero-Shift In-Place Binary Patching</em>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://github.com/yoseptegar6-debug/fmm27-legend-editor/releases/latest" target="_blank">⬇ Download APK (v1.0.0)</a>
+        <a class="btn btn-primary" href="https://github.com/yoseptegar6-debug/fmm27-legend-editor" target="_blank">💻 Source Code di GitHub</a>
+        <a class="btn btn-outline" href="#legends">🔍 Jelajahi 60 Legends</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><div class="stat-val">60</div><div class="stat-lbl">Golden Era Legends (2006–2021)</div></div>
+        <div class="stat-card"><div class="stat-val">33 KB</div><div class="stat-lbl">Pure Native Android APK</div></div>
+        <div class="stat-card"><div class="stat-val">0 Bytes</div><div class="stat-lbl">Offset Shift (Anti-Corrupt)</div></div>
+        <div class="stat-card"><div class="stat-val">77 MB</div><div class="stat-lbl">Real .fms Save Verified</div></div>
+      </div>
+    </header>
+
+    <section id="architecture">
+      <h2 class="sec-title">🔬 Arsitektur &amp; Reverse Engineering</h2>
+      <p class="sec-sub">Bagaimana aplikasi memodifikasi file biner 77 MB secara aman langsung di perangkat Android tanpa root.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="tag">BINARY PARSING</div>
+          <h3>Dynamic Table Locator</h3>
+          <p>Memindai header <code>FF*8 + count</code> secara otomatis untuk menemukan String Pool (70.976 nama), Person Table, Player Table (43.095 pemain), dan 3 Name Index Tables pada save FM 27 mana pun.</p>
+        </div>
+        <div class="card">
+          <div class="tag">ZERO-SHIFT ENGINE</div>
+          <h3>In-Place Mutation Tanpa Corrupt</h3>
+          <p>Memanfaatkan slot Free Agent rating rendah (CA ≤ 110) dan menimpa string <code>CommonName</code> yang tidak terpakai dengan panjang byte UTF-8 identik—menjaga ukuran file 100% konstan.</p>
+        </div>
+        <div class="card">
+          <div class="tag">ANDROID NATIVE</div>
+          <h3>Storage Access Framework (SAF)</h3>
+          <p>Dibangun murni dengan Java &amp; Android SDK (API 26–35) tanpa library berat. Mendukung baca/tulis file <code>.fms</code> di Android 8–16 secara aman tanpa akses root.</p>
+        </div>
+      </div>
+
+      <div class="bin-map">
+        <div class="bin-block"><strong>1. Header Preview</strong><small>Offset 0x00 • Klub &amp; versi build</small></div>
+        <div class="bin-block"><strong>2. Table 0 Strings</strong><small>Offset 810 • 70.976 UTF-8 names</small></div>
+        <div class="bin-block"><strong>3. Person Table</strong><small>DOB, NationID, ClubID (-1 = FA)</small></div>
+        <div class="bin-block"><strong>4. Player Table</strong><small>82-byte struct • 34 attr, 15 pos, CA/PA</small></div>
+        <div class="bin-block"><strong>5. Name Index Tables</strong><small>Surname / First / Common (16B/entry)</small></div>
+      </div>
+    </section>
+
+    <section id="legends">
+      <h2 class="sec-title">🏆 Katalog 60 Legend Era Keemasan (2006–2021)</h2>
+      <p class="sec-sub">Semua disuntikkan sebagai Free Agent umur muda (18–21 thn) dengan template atribut Prime asli FM 27 Mobile.</p>
+      <div class="controls">
+        <input id="search" class="search-input" type="text" placeholder="Cari nama, posisi, atau negara (misal: Neymar, Ronaldinho, Pirlo, Brazil)..." />
+        <button class="pill active" data-role="ALL">ALL (60)</button>
+        <button class="pill" data-role="FW">FW (21)</button>
+        <button class="pill" data-role="MF">MF (17)</button>
+        <button class="pill" data-role="DF">DF (17)</button>
+        <button class="pill" data-role="GK">GK (5)</button>
+      </div>
+      <div id="legendGrid" class="legend-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Dikembangkan oleh <strong>Yosep Tegar Ireoko</strong> •
+      <a href="https://github.com/yoseptegar6-debug" target="_blank" style="color: var(--green);">github.com/yoseptegar6-debug</a>
+    </div>
+  </footer>
+
+  <script>
+    const LEGENDS = [
+      ["Neymar","FW","AML/AMC/ST","Brazil",192,198],["Lionel Messi","FW","AMR/AMC/ST","Argentina",196,200],
+      ["Cristiano Ronaldo","FW","AML/ST/AMR","Portugal",196,200],["Ronaldinho","FW","AML/AMC","Brazil",194,199],
+      ["Kaká","FW","AMC/ST","Brazil",190,196],["Thierry Henry","FW","ST/AML","France",193,198],
+      ["Zlatan Ibrahimović","FW","ST/AMC","Sweden",189,195],["Wayne Rooney","FW","ST/AMC/AML","England",188,194],
+      ["Luis Suárez","FW","ST/AMR","Uruguay",191,196],["Didier Drogba","FW","ST","Ivory Coast",187,193],
+      ["Fernando Torres","FW","ST","Spain",186,193],["Samuel Eto'o","FW","ST/AMR","Cameroon",188,194],
+      ["Arjen Robben","FW","AMR/MR","Netherlands",189,195],["Franck Ribéry","FW","AML/ML/AMC","France",188,194],
+      ["Gareth Bale","FW","AMR/AML/ST","Wales",188,195],["Eden Hazard","FW","AML/AMC","Belgium",189,195],
+      ["Sergio Agüero","FW","ST","Argentina",189,195],["Karim Benzema","FW","ST/AMC","France",189,194],
+      ["Robert Lewandowski","FW","ST","Poland",191,196],["David Villa","FW","ST/AML","Spain",187,193],
+      ["Robin van Persie","FW","ST/AMR","Netherlands",187,193],
+      ["Xavi","MF","MC/DM/AMC","Spain",193,198],["Andrés Iniesta","MF","MC/AMC/AML","Spain",192,197],
+      ["Andrea Pirlo","MF","DM/MC","Italy",190,196],["Steven Gerrard","MF","MC/AMC/DM","England",189,195],
+      ["Frank Lampard","MF","MC/AMC","England",188,194],["Paul Scholes","MF","MC/AMC/DM","England",188,194],
+      ["Luka Modrić","MF","MC/AMC/DM","Croatia",191,196],["Toni Kroos","MF","MC/DM","Germany",189,195],
+      ["Sergio Busquets","MF","DM/MC","Spain",188,194],["Yaya Touré","MF","MC/DM/AMC","Ivory Coast",188,194],
+      ["Mesut Özil","MF","AMC/AMR","Germany",187,194],["David Silva","MF","AMC/MC/AML","Spain",187,193],
+      ["Cesc Fàbregas","MF","MC/AMC","Spain",186,193],["Wesley Sneijder","MF","AMC/MC","Netherlands",187,193],
+      ["Bastian Schweinsteiger","MF","MC/DM","Germany",186,192],["N'Golo Kanté","MF","DM/MC","France",188,194],
+      ["Clarence Seedorf","MF","MC/AMC/DM","Netherlands",186,192],
+      ["Sergio Ramos","DF","DC/DR","Spain",190,195],["Paolo Maldini","DF","DC/DL","Italy",193,198],
+      ["Alessandro Nesta","DF","DC","Italy",191,196],["Fabio Cannavaro","DF","DC","Italy",190,195],
+      ["Carles Puyol","DF","DC/DR","Spain",189,194],["John Terry","DF","DC","England",188,193],
+      ["Rio Ferdinand","DF","DC","England",188,194],["Nemanja Vidić","DF","DC","Serbia",188,194],
+      ["Philipp Lahm","DF","DR/DL/DM","Germany",190,195],["Dani Alves","DF","DR/WBR/MR","Brazil",189,194],
+      ["Marcelo","DF","DL/WBL/ML","Brazil",188,194],["Ashley Cole","DF","DL/WBL","England",187,193],
+      ["Roberto Carlos","DF","DL/WBL/ML","Brazil",190,195],["Giorgio Chiellini","DF","DC/DL","Italy",188,193],
+      ["Thiago Silva","DF","DC","Brazil",188,194],["Virgil van Dijk","DF","DC","Netherlands",190,196],
+      ["Javier Zanetti","DF","DR/DL/DM/MC","Argentina",188,194],
+      ["Gianluigi Buffon","GK","GK","Italy",193,198],["Iker Casillas","GK","GK","Spain",191,196],
+      ["Manuel Neuer","GK","GK","Germany",193,198],["Petr Čech","GK","GK","Czechia",189,195],
+      ["Edwin van der Sar","GK","GK","Netherlands",189,194]
+    ];
+
+    let activeRole = "ALL";
+    const grid = document.getElementById("legendGrid");
+    const search = document.getElementById("search");
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      grid.innerHTML = LEGENDS
+        .filter(([name, role, pos, nat]) =>
+          (activeRole === "ALL" || role === activeRole) &&
+          (!q || `${name} ${pos} ${nat}`.toLowerCase().includes(q))
+        )
+        .map(([name, role, pos, nat, ca, pa]) => `
+          <div class="leg-card">
+            <div>
+              <div class="leg-name">${name}</div>
+              <div class="leg-meta">${pos} • ${nat}</div>
+            </div>
+            <div class="leg-rating">CA ${ca}<span>PA ${pa}</span></div>
+          </div>
+        `).join("");
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRole = btn.dataset.role;
+        render();
+      });
+    });
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
