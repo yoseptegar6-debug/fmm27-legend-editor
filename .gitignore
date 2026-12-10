@@ -1,0 +1,7 @@
+build/
+*.jks
+*.keystore
+*.fms
+*.idsig
+.DS_Store
+Thumbs.db
